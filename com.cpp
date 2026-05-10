@@ -66,7 +66,13 @@ int input() {
 #include "sys/select.h"
 int com_init()
 {
+    setvbuf(stdin, NULL, _IONBF, 0);
+    setvbuf(stdout, NULL, _IONBF, 0);
 
+    chronos.movetime = 5000;
+    chronos.flags = FMOVETIME;
+
+    return 0;
 }
 
 int input()
@@ -328,6 +334,7 @@ int com_uci(char * command) {
 
 int com_send(char * command) {
     printf("%s\n",command);
+    fflush(stdout);
     return 0;
 }
 
